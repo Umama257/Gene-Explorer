@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gene Explorer | NCBI Data</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header / Hero Section -->
+        <header class="hero">
+            <h1><i class="fa-solid fa-dna"></i> Gene Explorer</h1>
+            <p>Discover genomic metadata, pathways, and known clinical variants powered by authoritative NCBI APIs.</p>
+            
+            <form id="search-form" class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="gene-input" placeholder="Enter a gene symbol (e.g., BRCA1, TP53, EGFL7)..." autocomplete="off" required>
+                <button type="submit" id="search-btn">Search</button>
+            </form>
+        </header>
+
+        <!-- Loading State -->
+        <div id="loader" class="loader-container hidden">
+            <div class="spinner"></div>
+            <p>Querying NCBI Databases...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-message" class="error-container hidden">
+             <i class="fa-solid fa-triangle-exclamation"></i>
+             <span id="error-text">Gene not found. Please try another symbol.</span>
+        </div>
+
+        <!-- Main Content Area (Hidden until search) -->
+        <main id="results-container" class="hidden">
+            
+            <!-- Overall Gene Profile Card -->
+            <section class="glass-card gene-profile">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-book-medical"></i> Gene Profile</h2>
+                    <div class="badges" id="gene-badges">
+                        <!-- Badges injected via JS (e.g. Chromosome location) -->
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="profile-grid">
+                        <div class="profile-item">
+                            <span class="label">Symbol</span>
+                            <span class="value symbol-highlight" id="gene-symbol">-</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="label">Full Name</span>
+                            <span class="value" id="gene-name">-</span>
+                        </div>
+                        <div class="profile-item full-width">
+                            <span class="label">Description / Summary</span>
+                            <p class="value description" id="gene-summary">-</p>
+                        </div>
+                        <div class="profile-item">
+                            <span class="label">Location</span>
+                            <span class="value" id="gene-location">-</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="label">NCBI Gene ID</span>
+                            <a href="#" target="_blank" class="value link" id="gene-id-link">-</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mutations & Variants Table -->
+            <section class="glass-card mutations-section">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-microscope"></i> Known Clinical Variants (ClinVar)</h2>
+                    <span class="mutation-count" id="mutation-count">0 found</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="mutations-table">
+                            <thead>
+                                <tr>
+                                    <th>Variant ID</th>
+                                    <th>Clinical Significance <i class="fa-solid fa-circle-info tooltip" title="Determined by ClinVar submitters"></i></th>
+                                    <th>Phenotype / Disease</th>
+                                    <th>References</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mutations-body">
+                                <!-- Table rows injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Empty state if no variants -->
+                    <div id="no-mutations" class="empty-state hidden">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <p>No significant pathogenic variants found for this query in ClinVar.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Data provided by <a href="https://www.ncbi.nlm.nih.gov/" target="_blank">National Center for Biotechnology Information (NCBI)</a> API Services.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
